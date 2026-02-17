@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Demo App</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg,#020b1f,#020b1f);
+    color:#fff;
+}
+.container{
+    max-width:420px;
+    margin:auto;
+    padding:15px;
+}
+.card{
+    background:#07142f;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:20px;
+}
+.balance{
+    font-size:28px;
+    color:#00ffe1;
+}
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:10px;
+    cursor:pointer;
+}
+.btn-watch{background:#ffb200;color:#000;}
+.btn-earn{background:#a000ff;color:#fff;}
+.btn-spin{background:#00ffd5;color:#000;}
+.btn-withdraw{background:#ff4b4b;color:#fff;}
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    margin-top:10px;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+.modal-content{
+    background:#000;
+    width:90%;
+    max-width:350px;
+    padding:10px;
+    border-radius:12px;
+}
+.close{
+    text-align:right;
+    font-size:20px;
+    cursor:pointer;
+}
+.footer{
+    text-align:center;
+    opacity:.5;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Balance -->
+<div class="card">
+    <h3>Your Balance</h3>
+    <div class="balance">₹ <span id="balance">0.0</span></div>
+</div>
+
+<!-- Watch Ads -->
+<div class="card">
+    <h3>Watch Ads & Earn</h3>
+    <button class="btn btn-watch" onclick="showVideo()">WATCH AD</button>
+    <button class="btn btn-earn" onclick="earn()">EARN ₹0.5</button>
+</div>
+
+<!-- Spin -->
+<div class="card">
+    <h3>Spin & Win</h3>
+    <div style="text-align:center;font-size:30px;">🎯</div>
+    <button class="btn btn-spin" onclick="spin()">SPIN</button>
+</div>
+
+<!-- Withdraw -->
+<div class="card">
+    <h3>Withdraw</h3>
+    <input type="number" id="withdrawAmount" placeholder="Enter amount">
+    <button class="btn btn-withdraw" onclick="withdraw()">WITHDRAW</button>
+</div>
+
+<div class="footer">Demo UI Only • No Real Money</div>
+</div>
+
+<!-- Video Modal -->
+<div class="modal" id="videoModal">
+    <div class="modal-content">
+        <div class="close" onclick="closeVideo()">✖</div>
+        <video width="100%" controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+let balance = 0;
+
+function updateBalance(){
+    document.getElementById("balance").innerText = balance.toFixed(1);
+}
+
+function showVideo(){
+    document.getElementById("videoModal").style.display="flex";
+}
+
+function closeVideo(){
+    document.getElementById("videoModal").style.display="none";
+}
+
+function earn(){
+    balance += 0.5;
+    updateBalance();
+    alert("₹0.5 Added");
+}
+
+function spin(){
+    let win = Math.random() * 2;
+    balance += win;
+    updateBalance();
+    alert("You Won ₹" + win.toFixed(2));
+}
+
+function withdraw(){
+    let amt = parseFloat(document.getElementById("withdrawAmount").value);
+    if(isNaN(amt) || amt<=0){
+        alert("Enter valid amount");
+        return;
+    }
+    if(amt > balance){
+        alert("Insufficient balance");
+        return;
+    }
+    balance -= amt;
+    updateBalance();
+    alert("Withdraw Requested (Demo)");
+}
+</script>
+</body>
+</html>
+<script src="https://pl28731065.effectivegatecpm.com/f9/0e/bb/f90ebbfac6cbaff47fb2dc9f6c836f4a.js"></script><script src="https://pl28731065.effectivegatecpm.com/f9/0e/bb/f90ebbfac6cbaff47fb2dc9f6c836f4a.js"></script>
